@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知栈 DocStack · 团队文档知识库</title>
+<meta name="description" content="知栈把散落在群聊、网盘和个人电脑里的资料，收进一个可搜索、可追溯的团队知识库。5 人以内永久免费。">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  ::selection { background-color: #dbeafe; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-plus { transform: rotate(45deg); }
+</style>
+</head>
+<body class="overflow-x-hidden bg-white text-slate-900 antialiased">
+
+<!-- ===== 区块 1：Header 顶部导航栏 ===== -->
+<header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+    <a href="#hero" class="flex items-center gap-2.5">
+      <span class="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path>
+          <path d="M8 7h7M8 11h5"></path>
+        </svg>
+      </span>
+      <span class="text-[15px] font-semibold tracking-tight">知栈 DocStack</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 text-sm text-slate-600 md:flex">
+      <a href="#features" class="transition hover:text-slate-900">功能</a>
+      <a href="#how" class="transition hover:text-slate-900">流程</a>
+      <a href="#pricing" class="transition hover:text-slate-900">价格</a>
+      <a href="#faq" class="transition hover:text-slate-900">常见问题</a>
+    </nav>
+
+    <div class="hidden items-center gap-4 md:flex">
+      <a href="#contact" class="text-sm text-slate-600 transition hover:text-slate-900">登录</a>
+      <a href="#cta" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700">免费试用</a>
+    </div>
+
+    <button id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false"
+      class="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-600 md:hidden">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden">
+    <nav class="flex flex-col gap-1 text-sm text-slate-700">
+      <a href="#features" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">功能</a>
+      <a href="#how" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">流程</a>
+      <a href="#pricing" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">价格</a>
+      <a href="#faq" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">常见问题</a>
+      <a href="#contact" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">联系我们</a>
+      <a href="#cta" class="mt-2 rounded-lg bg-blue-600 px-3 py-2.5 text-center font-medium text-white">免费试用 14 天</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pt-16">
+
+<!-- ===== 区块 2：Hero 首屏 ===== -->
+<section id="hero" class="overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
+    <div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+        为 10 到 100 人的团队设计
+      </span>
+
+      <h1 class="mt-6 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+        让新同事入职当天，<br class="hidden sm:block">
+        就能查到<span class="text-blue-600">需要的那一份文档</span>
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
+        知栈把散落在群聊、网盘和个人电脑里的资料收进一个可搜索、可追溯的团队知识库：上传即索引，输入关键词三秒定位，不再@所有人问同一个问题。
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="#cta" class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+          免费试用 14 天
+        </a>
+        <a href="#demo" class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition hover:text-blue-700">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle><path d="M10 9l5 3-5 3z"></path>
+          </svg>
+          查看 3 分钟演示
+        </a>
+      </div>
+
+      <p class="mt-6 text-xs text-slate-500">5 人以内永久免费 · 无需信用卡 · 随时导出全部数据</p>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-tr from-blue-100 via-slate-100 to-transparent blur-2xl"></div>
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
+        <div class="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+          <span class="ml-2 truncate text-[11px] text-slate-400">app.docstack.demo / 搜索</span>
+        </div>
+        <div class="grid grid-cols-3 gap-0">
+          <div class="col-span-1 space-y-3 border-r border-slate-100 bg-slate-50/60 p-4">
+            <div class="h-2 w-12 rounded bg-slate-300"></div>
+            <div class="h-2 w-16 rounded bg-slate-200"></div>
+            <div class="h-2 w-14 rounded bg-slate-200"></div>
+            <div class="h-2 w-16 rounded bg-slate-200"></div>
+            <div class="h-2 w-10 rounded bg-slate-200"></div>
+          </div>
+          <div class="col-span-2 p-4">
+            <div class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <span class="truncate text-[11px] text-slate-500">入职流程</span>
+            </div>
+            <div class="mt-3 space-y-2">
+              <div class="rounded-lg border border-slate-100 bg-white p-2.5">
+                <div class="h-2 w-24 rounded bg-blue-200"></div>
+                <div class="mt-2 h-2 w-full rounded bg-slate-100"></div>
+              </div>
+              <div class="rounded-lg border border-slate-100 bg-white p-2.5">
+                <div class="h-2 w-20 rounded bg-slate-200"></div>
+                <div class="mt-2 h-2 w-5/6 rounded bg-slate-100"></div>
+              </div>
+              <div class="rounded-lg border border-slate-100 bg-white p-2.5">
+                <div class="h-2 w-28 rounded bg-slate-200"></div>
+                <div class="mt-2 h-2 w-4/6 rounded bg-slate-100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 text-center text-[11px] text-slate-400">产品界面示意，非真实数据</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 3：Benefits 核心优势 ===== -->
+<section id="benefits" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">使用之后</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">从找资料半小时，到三秒打开那一份</h2>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 p-7">
+        <p class="text-4xl font-bold tracking-tight text-blue-600">3 秒</p>
+        <h3 class="mt-3 text-base font-semibold">定位任意一份资料</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          从翻遍聊天记录和网盘目录，到输入关键词直接命中正文段落，跳转到原文。
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-7">
+        <p class="text-4xl font-bold tracking-tight text-blue-600">0 次</p>
+        <h3 class="mt-3 text-base font-semibold">同一个问题被问两遍</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          新人先自己搜，搜不到再问人；老同事从重复答疑里脱身，把时间还给正事。
+        </p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 p-7">
+        <p class="text-4xl font-bold tracking-tight text-blue-600">1 处</p>
+        <h3 class="mt-3 text-base font-semibold">团队资料只有一个入口</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          不再出现群文件、个人网盘、本地桌面各存一版，改完不知道哪份是最新的。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 4：Features 功能介绍 ===== -->
+<section id="features" class="border-y border-slate-200 bg-slate-50 py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">具体能力</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">一个知识库，覆盖找、用、管三件事</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">只保留真正每天会用到的六项能力，不堆功能清单。</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path>
+          </svg>
+        </span>
+        <h3 class="mt-4 text-base font-semibold">全文检索</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">搜索命中正文而不只是文件名。合同里的一个条款、会议纪要里的一句结论，都能被搜到。</p>
+        <p class="mt-3 text-xs text-slate-400">适用：临时要找一个已经忘记姓名的文件</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path><path d="M12 8v4l3 2"></path>
+          </svg>
+        </span>
+        <h3 class="mt-4 text-base font-semibold">版本历史</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">每次修改自动留档，可以查看谁在什么时候改了什么，也能一键回到上一版。</p>
+        <p class="mt-3 text-xs text-slate-400">适用：多人协作修改同一份方案</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+          </svg>
+        </span>
+        <h3 class="mt-4 text-base font-semibold">权限分级</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">按部门、按文档设置可见范围，财务与人事资料只对指定成员开放，不用另建一个空间。</p>
+        <p class="mt-3 text-xs text-slate-400">适用：敏感资料与公开资料放在同一处</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+        </span>
+        <h3 class="mt-4 text-base font-semibold">多格式导入</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">Word、PDF、Markdown、图片直接拖进来，自动解析文字并建立索引，不用先整理目录。</p>
+        <p class="mt-3 text-xs text-slate-400">适用：历史资料一次性搬迁</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"></path>
+            <path d="M9 11h6M9 15h4"></path>
+          </svg>
+        </span>
+        <h3 class="mt-4 text-base font-semibold">问答式检索</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">直接问一句话，回答下面附上出处链接，点开就能核对原文，不给出没有来源的结论。</p>
+        <p class="mt-3 text-xs text-slate-400">适用：新人第一次接触的业务问题</p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"></path>
+            <path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"></path>
+            <path d="M10 9l-2 3 2 3M14 9l2 3-2 3"></path>
+          </svg>
+        </span>
+        <h3 class="mt-4 text-base font-semibold">开放接口</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">提供 REST 接口与 Webhook，可以把知识库接进现有的工单、客服或内部系统。</p>
+        <p class="mt-3 text-xs text-slate-400">适用：已有系统不想再开一个新标签页</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 5：How It Works 使用流程 ===== -->
+<section id="how" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">上手流程</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">四步，一个下午就能用起来</h2>
+    </div>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="relative">
+        <span class="text-sm font-semibold text-blue-600">01</span>
+        <h3 class="mt-2 text-base font-semibold">连接资料</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">把现有文档拖进来，或授权读取团队已有的网盘目录。</p>
+      </div>
+      <div class="relative">
+        <span class="text-sm font-semibold text-blue-600">02</span>
+        <h3 class="mt-2 text-base font-semibold">自动索引</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">系统解析正文、表格与标题层级，生成可检索的索引。</p>
+      </div>
+      <div class="relative">
+        <span class="text-sm font-semibold text-blue-600">03</span>
+        <h3 class="mt-2 text-base font-semibold">搜索即得</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">输入关键词或一句话提问，结果直接定位到原文段落。</p>
+      </div>
+      <div class="relative">
+        <span class="text-sm font-semibold text-blue-600">04</span>
+        <h3 class="mt-2 text-base font-semibold">团队共享</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">按角色分配查看与编辑权限，新人入职当天就有入口。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 6：Product Demo 产品演示 ===== -->
+<section id="demo" class="border-y border-slate-200 bg-slate-50 py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">产品演示</p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">看一遍完整的搜索流程</h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">只演示一条主线：把一份新文档放进来，到同事搜到它，中间不超过一分钟。</p>
+      </div>
+      <span class="text-xs text-slate-400">建议时长 30 到 60 秒</span>
+    </div>
+
+    <div class="mt-10 overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-gradient-to-br from-blue-100 via-slate-100 to-slate-50">
+      <div class="flex aspect-video flex-col items-center justify-center gap-4 px-6 text-center">
+        <span class="grid h-14 w-14 place-items-center rounded-full bg-white text-blue-600 shadow-sm">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle><path d="M10 9l5 3-5 3z"></path>
+          </svg>
+        </span>
+        <p class="text-sm font-medium text-slate-700">演示视频占位区</p>
+        <p class="max-w-md text-xs leading-relaxed text-slate-500">上线前替换为真实屏幕录制，或改为三张关键界面截图加一句说明；不要留空白占位框。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 7：Testimonials 用户证言 ===== -->
+<section id="testimonials" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">用户反馈</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">真实用户怎么说</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">
+        本区块为教学占位：没有可核实的真实评价，就不要编造姓名、头像和五星评分。上线前请替换为经本人同意的评价原文。
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-dashed border-slate-300 p-6">
+        <p class="text-sm leading-relaxed text-slate-400">此处替换为真实评价原文，一到三行，写清具体场景。</p>
+        <div class="mt-6 flex items-center gap-3">
+          <span class="h-9 w-9 rounded-full bg-slate-200"></span>
+          <div>
+            <p class="text-sm font-medium text-slate-500">姓名占位</p>
+            <p class="text-xs text-slate-400">职位 / 公司</p>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-dashed border-slate-300 p-6">
+        <p class="text-sm leading-relaxed text-slate-400">此处替换为真实评价原文，一到三行，写清具体场景。</p>
+        <div class="mt-6 flex items-center gap-3">
+          <span class="h-9 w-9 rounded-full bg-slate-200"></span>
+          <div>
+            <p class="text-sm font-medium text-slate-500">姓名占位</p>
+            <p class="text-xs text-slate-400">职位 / 公司</p>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-dashed border-slate-300 p-6">
+        <p class="text-sm leading-relaxed text-slate-400">此处替换为真实评价原文，一到三行，写清具体场景。</p>
+        <div class="mt-6 flex items-center gap-3">
+          <span class="h-9 w-9 rounded-full bg-slate-200"></span>
+          <div>
+            <p class="text-sm font-medium text-slate-500">姓名占位</p>
+            <p class="text-xs text-slate-400">职位 / 公司</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 8：CTA 行动召唤 ===== -->
+<section id="cta" class="bg-slate-900 py-16 lg:py-24">
+  <div class="mx-auto max-w-3xl px-5 text-center">
+    <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">把散落的资料，收进一个能搜到的地方</h2>
+    <p class="mt-4 text-sm leading-relaxed text-slate-300">14 天试用，5 人以内永久免费，不需要绑定支付方式。</p>
+    <a href="#contact" class="mt-8 inline-flex items-center justify-center rounded-lg bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500">
+      免费开通团队空间
+    </a>
+  </div>
+</section>
+
+<!-- ===== 区块 9：Pricing 价格方案 ===== -->
+<section id="pricing" class="border-b border-slate-200 bg-slate-50 py-16 lg:py-24">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">价格</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">按人数计费，价格写在明面上</h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600">三档差异按协同人数与权限能力划分，付费档支持月付或年付，年付按 10 个月计。</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 lg:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h3 class="text-base font-semibold">免费版</h3>
+        <p class="mt-1 text-xs text-slate-500">适合刚起步的小团队</p>
+        <p class="mt-6 text-3xl font-bold tracking-tight">¥0<span class="text-sm font-normal text-slate-500"> / 月</span></p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="text-blue-600">·</span>最多 5 名成员</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>1 GB 文档存储</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>全文检索与版本历史</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>基础两级权限</li>
+        </ul>
+        <a href="#contact" class="mt-8 block rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition hover:border-slate-400">免费开始</a>
+      </div>
+
+      <div class="relative rounded-2xl border-2 border-blue-600 bg-white p-7 shadow-lg shadow-blue-100">
+        <span class="absolute -top-3 left-7 rounded-full bg-blue-600 px-3 py-1 text-xs font-medium text-white">推荐</span>
+        <h3 class="text-base font-semibold">团队版</h3>
+        <p class="mt-1 text-xs text-slate-500">适合 10 到 100 人团队</p>
+        <p class="mt-6 text-3xl font-bold tracking-tight">¥29<span class="text-sm font-normal text-slate-500"> / 人 / 月</span></p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="text-blue-600">·</span>成员数量不限</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>100 GB 文档存储</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>问答式检索与出处追溯</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>按部门设置细粒度权限</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>开放接口与 Webhook</li>
+        </ul>
+        <a href="#contact" class="mt-8 block rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-blue-700">免费试用 14 天</a>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-7">
+        <h3 class="text-base font-semibold">企业版</h3>
+        <p class="mt-1 text-xs text-slate-500">适合有私有化与审计要求的团队</p>
+        <p class="mt-6 text-3xl font-bold tracking-tight">按需报价</p>
+        <ul class="mt-6 space-y-3 text-sm text-slate-600">
+          <li class="flex gap-2"><span class="text-blue-600">·</span>私有化部署选项</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>单点登录与操作审计</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>专属迁移与培训支持</li>
+          <li class="flex gap-2"><span class="text-blue-600">·</span>服务等级协议可另行约定</li>
+        </ul>
+        <a href="#contact" class="mt-8 block rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition hover:border-slate-400">联系销售</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 10：Trust Badges 信任标识 ===== -->
+<section id="trust" class="py-10">
+  <div class="mx-auto max-w-6xl px-5">
+    <div class="flex flex-col gap-4 rounded-2xl border border-dashed border-slate-300 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs leading-relaxed text-slate-500">
+        信任标识占位：只写团队真实拥有的资质与认证。没有支付牌照不放支付图标，没有认证不放认证徽章。
+      </p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+        <span>数据存储地：待填写</span>
+        <span>安全认证：待填写</span>
+        <span>备案号：待填写</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 11：FAQ 常见问题 ===== -->
+<section id="faq" class="border-t border-slate-200 bg-slate-50 py-16 lg:py-24">
+  <div class="mx-auto max-w-3xl px-5">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">常见问题</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">付款前最常被问到的六件事</h2>
+    </div>
+
+    <div class="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+      <details class="group py-4">
+        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
+          试用需要绑定信用卡吗？
+          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">不需要。14 天试用期结束会自动降级到免费版，不会自动扣款，也不会要求补填支付方式。</p>
+      </details>
+
+      <details class="group py-4">
+        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
+          数据存放在哪里，能不能导出？
+          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">文档与索引存放在团队所选区域的数据中心，管理员可随时导出原始文件与结构化索引，导出不额外收费。</p>
+      </details>
+
+      <details class="group py-4">
+        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
+          能开增值税发票吗？
+          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">可以。付款后在后台填写抬头与税号即可申请，电子发票通常在三个工作日内开出。</p>
+      </details>
+
+      <details class="group py-4">
+        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
+          删除文档后还能恢复吗？
+          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">删除后会进入回收站保留 30 天，期间管理员可以恢复；超过 30 天将连同索引一并清除，无法找回。</p>
+      </details>
+
+      <details class="group py-4">
+        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
+          支持几个人同时使用，超出免费版怎么办？
+          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">免费版最多 5 名成员。超出后可以只升级到团队版，按实际人数计费，历史文档与权限设置会原样保留。</p>
+      </details>
+
+      <details class="group py-4">
+        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
+          可以把知识库接进我们自己的系统吗？
+          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
+        </summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">团队版起提供 REST 接口与 Webhook，可以按文档、按权限范围读取检索结果，具体字段见开发者文档。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 区块 12：Contact 联系我们 ===== -->
+<section id="contact" class="border-t border-slate-200 py-16 lg:py-24">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">联系我们</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">先聊清楚，再决定要不要用</h2>
+      <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-600">
+        不确定现有资料能否顺利迁移，或者想先看看同类团队怎么用？留下问题，我们按顺序回复。
+      </p>
+
+      <dl class="mt-8 space-y-4 text-sm">
+        <div class="flex gap-3">
+          <dt class="w-20 shrink-0 text-slate-500">邮箱</dt>
+          <dd class="text-slate-800">hello@docstack.example</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-20 shrink-0 text-slate-500">在线时间</dt>
+          <dd class="text-slate-800">工作日 9:00 到 18:00</dd>
+        </div>
+        <div class="flex gap-3">
+          <dt class="w-20 shrink-0 text-slate-500">响应承诺</dt>
+          <dd class="text-slate-800">工作日 2 小时内回复</dd>
+        </div>
+      </dl>
+    </div>
+
+    <form class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8" action="#" method="post">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">称呼</span>
+          <input type="text" name="name" placeholder="怎么称呼你"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-slate-600">邮箱</span>
+          <input type="email" name="email" placeholder="用于接收回复"
+            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+        </label>
+      </div>
+      <label class="mt-4 block">
+        <span class="text-xs font-medium text-slate-600">公司名（选填）</span>
+        <input type="text" name="company" placeholder="团队或公司名称"
+          class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+      </label>
+      <label class="mt-4 block">
+        <span class="text-xs font-medium text-slate-600">想咨询的问题</span>
+        <textarea name="message" rows="4" placeholder="例如：现有 3000 份历史文档，能批量迁移吗"
+          class="mt-1.5 w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"></textarea>
+      </label>
+      <button type="submit"
+        class="mt-5 w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+        提交问题
+      </button>
+      <p class="mt-3 text-center text-[11px] text-slate-400">提交后页面会给出结果提示；本表单为教学示例，未接入后端。</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 区块 13：Footer 页脚 ===== -->
+<footer class="border-t border-slate-200 bg-slate-900 text-slate-300">
+  <div class="mx-auto max-w-6xl px-5 py-14">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-white">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path>
+              <path d="M8 7h7M8 11h5"></path>
+            </svg>
+          </span>
+          <span class="text-sm font-semibold text-white">知栈 DocStack</span>
+        </div>
+        <p class="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
+          面向成长型团队的文档知识库，把散落的资料收进一个能搜到、可追溯的地方。
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-500">产品</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#features" class="transition hover:text-white">功能</a></li>
+          <li><a href="#pricing" class="transition hover:text-white">价格</a></li>
+          <li><a href="#demo" class="transition hover:text-white">产品演示</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-500">资源</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#how" class="transition hover:text-white">上手流程</a></li>
+          <li><a href="#faq" class="transition hover:text-white">常见问题</a></li>
+          <li><a href="#contact" class="transition hover:text-white">联系我们</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-500">法务</h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="privacy.html" class="transition hover:text-white">隐私政策</a></li>
+          <li><a href="terms.html" class="transition hover:text-white">服务条款</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <p>© 2026 知栈 DocStack · 本页为教学实训作品</p>
+      <p>备案号：待填写</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('mobileMenu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', function () {
+      var open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
