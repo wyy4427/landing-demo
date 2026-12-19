@@ -2,639 +2,518 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>知栈 DocStack · 团队文档知识库</title>
-<meta name="description" content="知栈把散落在群聊、网盘和个人电脑里的资料，收进一个可搜索、可追溯的团队知识库。5 人以内永久免费。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考前栈 ExamStack｜把一学期的课件和笔记，收进一个能搜的地方</title>
+<meta name="description" content="考前栈 ExamStack 是面向大学生的复习资料库：课件、笔记、错题截图统一存放，按考点检索，考前只看标记过的那部分。">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  ::selection { background-color: #dbeafe; }
-  details > summary { list-style: none; cursor: pointer; }
-  details > summary::-webkit-details-marker { display: none; }
-  details[open] .faq-plus { transform: rotate(45deg); }
+  :root { --brand: #2563eb; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+  .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:.75rem; background:var(--brand); color:#fff; font-weight:600; padding:.75rem 1.25rem; transition:background .15s ease; }
+  .btn-primary:hover { background:#1d4ed8; }
+  .btn-ghost { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:.75rem; border:1px solid #e2e8f0; color:#0f172a; font-weight:600; padding:.75rem 1.25rem; background:#fff; }
+  .btn-ghost:hover { background:#f8fafc; }
+  .eyebrow { font-size:.75rem; letter-spacing:.18em; font-weight:600; color:#2563eb; text-transform:uppercase; }
+  details > summary { cursor:pointer; list-style:none; }
+  details > summary::-webkit-details-marker { display:none; }
+  details[open] .chev { transform: rotate(180deg); }
 </style>
 </head>
-<body class="overflow-x-hidden bg-white text-slate-900 antialiased">
+<body class="bg-white text-slate-900 antialiased">
 
-<!-- ===== 区块 1：Header 顶部导航栏 ===== -->
-<header class="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur">
-  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-    <a href="#hero" class="flex items-center gap-2.5">
-      <span class="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-white">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path>
-          <path d="M8 7h7M8 11h5"></path>
-        </svg>
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h9M4 18h6"/><path d="M17 6l3 3-3 3"/></svg>
       </span>
-      <span class="text-[15px] font-semibold tracking-tight">知栈 DocStack</span>
+      <span class="text-lg font-bold tracking-tight">考前栈</span>
+      <span class="hidden text-xs font-medium text-slate-400 sm:inline">ExamStack</span>
     </a>
 
-    <nav class="hidden items-center gap-8 text-sm text-slate-600 md:flex">
-      <a href="#features" class="transition hover:text-slate-900">功能</a>
-      <a href="#how" class="transition hover:text-slate-900">流程</a>
-      <a href="#pricing" class="transition hover:text-slate-900">价格</a>
-      <a href="#faq" class="transition hover:text-slate-900">常见问题</a>
+    <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+      <a href="#features" class="hover:text-slate-900">功能</a>
+      <a href="#workflow" class="hover:text-slate-900">上手流程</a>
+      <a href="#pricing" class="hover:text-slate-900">价格</a>
+      <a href="#faq" class="hover:text-slate-900">常见问题</a>
     </nav>
 
-    <div class="hidden items-center gap-4 md:flex">
-      <a href="#contact" class="text-sm text-slate-600 transition hover:text-slate-900">登录</a>
-      <a href="#cta" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700">免费试用</a>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden text-sm font-medium text-slate-600 hover:text-slate-900 sm:inline">登录</a>
+      <a href="#pricing" class="btn-primary text-sm">免费开始</a>
     </div>
-
-    <button id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false"
-      class="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-600 md:hidden">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
-      </svg>
-    </button>
-  </div>
-
-  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden">
-    <nav class="flex flex-col gap-1 text-sm text-slate-700">
-      <a href="#features" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">功能</a>
-      <a href="#how" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">流程</a>
-      <a href="#pricing" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">价格</a>
-      <a href="#faq" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">常见问题</a>
-      <a href="#contact" class="rounded-lg px-3 py-2.5 hover:bg-slate-50">联系我们</a>
-      <a href="#cta" class="mt-2 rounded-lg bg-blue-600 px-3 py-2.5 text-center font-medium text-white">免费试用 14 天</a>
-    </nav>
   </div>
 </header>
 
-<main class="pt-16">
+<main>
 
-<!-- ===== 区块 2：Hero 首屏 ===== -->
-<section id="hero" class="overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white">
-  <div class="mx-auto grid max-w-6xl items-center gap-14 px-5 py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
-    <div>
-      <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-        <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-        为 10 到 100 人的团队设计
-      </span>
-
-      <h1 class="mt-6 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-        让新同事入职当天，<br class="hidden sm:block">
-        就能查到<span class="text-blue-600">需要的那一份文档</span>
-      </h1>
-
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-600">
-        知栈把散落在群聊、网盘和个人电脑里的资料收进一个可搜索、可追溯的团队知识库：上传即索引，输入关键词三秒定位，不再@所有人问同一个问题。
-      </p>
-
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a href="#cta" class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
-          免费试用 14 天
-        </a>
-        <a href="#demo" class="inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-slate-700 transition hover:text-blue-700">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle><path d="M10 9l5 3-5 3z"></path>
-          </svg>
-          查看 3 分钟演示
-        </a>
+  <!-- 01 Hero -->
+  <section id="hero" class="relative overflow-hidden border-b border-slate-100 bg-white">
+    <div class="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-blue-50 blur-3xl"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-24">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+          <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+          为大学课程与四六级备考设计
+        </span>
+        <h1 class="mt-5 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+          考前一周，<br class="hidden sm:block">
+          把两年课件翻成<span class="text-blue-600">三页重点</span>
+        </h1>
+        <p class="mt-5 max-w-xl text-base leading-8 text-slate-600">
+          课件散在群文件、笔记躺在相册、重点记在别人的本子上。考前栈把这些资料收进一个可搜索的资料库：拍一下就能搜，按考点归好档，考前只看标记过的那部分。
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#pricing" class="btn-primary">免费开始整理</a>
+          <a href="#demo" class="btn-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+            看演示
+          </a>
+        </div>
+        <p class="mt-5 text-sm text-slate-500">免费版 1GB 空间 · 无需信用卡 · 资料随时导出</p>
       </div>
 
-      <p class="mt-6 text-xs text-slate-500">5 人以内永久免费 · 无需信用卡 · 随时导出全部数据</p>
-    </div>
-
-    <div class="relative">
-      <div class="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-tr from-blue-100 via-slate-100 to-transparent blur-2xl"></div>
-      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
-        <div class="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
-          <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
-          <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
-          <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
-          <span class="ml-2 truncate text-[11px] text-slate-400">app.docstack.demo / 搜索</span>
-        </div>
-        <div class="grid grid-cols-3 gap-0">
-          <div class="col-span-1 space-y-3 border-r border-slate-100 bg-slate-50/60 p-4">
-            <div class="h-2 w-12 rounded bg-slate-300"></div>
-            <div class="h-2 w-16 rounded bg-slate-200"></div>
-            <div class="h-2 w-14 rounded bg-slate-200"></div>
-            <div class="h-2 w-16 rounded bg-slate-200"></div>
-            <div class="h-2 w-10 rounded bg-slate-200"></div>
+      <div class="relative">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-200/60">
+          <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+            <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-slate-200"></span>
+            <span class="ml-2 flex-1 rounded-md bg-slate-50 px-2 py-1 text-[11px] text-slate-400">examstack / 专业课 / 宏观经济学</span>
           </div>
-          <div class="col-span-2 p-4">
-            <div class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
-              </svg>
-              <span class="truncate text-[11px] text-slate-500">入职流程</span>
+          <div class="mt-3 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="text-sm text-slate-400">搜索考点：边际效用递减</span>
+          </div>
+          <ul class="mt-3 space-y-2">
+            <li class="rounded-lg bg-blue-50/70 px-3 py-2">
+              <p class="text-xs font-semibold text-slate-800">第 4 章 消费者行为.pptx</p>
+              <p class="mt-0.5 text-[11px] leading-5 text-slate-500">命中 6 处：边际效用递减规律的定义与图形推导 · 第 18 页</p>
+            </li>
+            <li class="rounded-lg px-3 py-2">
+              <p class="text-xs font-semibold text-slate-800">课堂笔记 2026-11-12.jpg</p>
+              <p class="mt-0.5 text-[11px] leading-5 text-slate-500">命中 2 处：老师强调的三种例外情形</p>
+            </li>
+            <li class="rounded-lg px-3 py-2">
+              <p class="text-xs font-semibold text-slate-800">错题本 · 第 3 次月考</p>
+              <p class="mt-0.5 text-[11px] leading-5 text-slate-500">命中 1 处：计算题第 2 问，已标记重做</p>
+            </li>
+          </ul>
+          <p class="mt-3 text-[11px] text-slate-400">演示示意：展示检索结果的呈现方式，非真实产品界面</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 数据 -->
+  <section class="border-b border-slate-100 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <p class="eyebrow">真实的差别</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">从翻半小时文件夹，到三秒打开那一页</h2>
+      <div class="mt-10 grid gap-6 sm:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <p class="text-4xl font-bold text-blue-600">3 秒</p>
+          <p class="mt-2 text-sm font-semibold text-slate-900">从输入关键词到定位页码</p>
+          <p class="mt-2 text-sm leading-7 text-slate-500">课件按页索引，搜考点直接跳到第几页，不用从头翻到尾。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <p class="text-4xl font-bold text-blue-600">0 次</p>
+          <p class="mt-2 text-sm font-semibold text-slate-900">不必再翻群文件的历史消息</p>
+          <p class="mt-2 text-sm leading-7 text-slate-500">一门课一个资料夹，谁传的、什么时候传的都留在里面。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+          <p class="text-4xl font-bold text-blue-600">1 处</p>
+          <p class="mt-2 text-sm font-semibold text-slate-900">课件、笔记、错题统一入口</p>
+          <p class="mt-2 text-sm leading-7 text-slate-500">手机拍的、电脑下的、同学发的，都进同一个能搜的地方。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 六大能力 -->
+  <section id="features" class="border-b border-slate-100 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <p class="eyebrow">核心能力</p>
+      <h2 class="mt-3 max-w-2xl text-2xl font-bold tracking-tight sm:text-3xl">一个资料库，覆盖拍、存、搜、练</h2>
+      <p class="mt-3 max-w-2xl text-base leading-8 text-slate-600">不是网盘换个皮，重点在考前能不能把东西找出来。</p>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 p-6 transition hover:border-blue-200 hover:bg-blue-50/30">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold">全文检索</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">课件 PDF、Word、图片里的印刷文字都能被索引，搜到的是内容，不只是文件名。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 transition hover:border-blue-200 hover:bg-blue-50/30">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-2h6l2 2h3v10H4z"/><circle cx="12" cy="13" r="3"/></svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold">拍一下就能入</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">手机拍黑板、拍打印稿，自动转成可搜索的文字条目，省掉先打字再整理的步骤。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 transition hover:border-blue-200 hover:bg-blue-50/30">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/><path d="M10 8h4M10 12h4M10 16h4"/></svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold">按考点归档</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">课程、章节、考点三级标签，对着考试大纲筛一遍，就知道哪几章还没整理。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 transition hover:border-blue-200 hover:bg-blue-50/30">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l4 4L19 6"/><path d="M4 4h16v16H4z"/></svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold">错题本</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">把做错的题截图丢进去，标上原因，考前只刷错题，不用重做整套卷子。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 transition hover:border-blue-200 hover:bg-blue-50/30">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 8h5M16 12h5M16 16h3"/></svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold">班级共享</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">把整理好的笔记分享给同班同学，可设为只读，谁改了什么有记录。</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 transition hover:border-blue-200 hover:bg-blue-50/30">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="10" height="16" rx="2"/><rect x="16" y="8" width="5" height="11" rx="1"/></svg>
+          </span>
+          <h3 class="mt-4 text-base font-semibold">多端同步</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">手机拍完电脑马上能查，宿舍、图书馆、自习室不用来回传文件。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 四步上手 -->
+  <section id="workflow" class="border-b border-slate-100 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <p class="eyebrow">上手流程</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">四步，一个学期整理一次就够</h2>
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="text-sm font-bold text-blue-600">01</p>
+          <h3 class="mt-2 text-base font-semibold">建课程</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">一门课一个资料夹，写上考试形式（闭卷、开卷、大作业）。</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-blue-600">02</p>
+          <h3 class="mt-2 text-base font-semibold">导资料</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">拖拽课件、拍照传笔记，批量处理，一次可以传一整个文件夹。</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-blue-600">03</p>
+          <h3 class="mt-2 text-base font-semibold">打标签</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">按章节和考点标记，一门课大概五分钟，标完就知道重点在哪。</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-blue-600">04</p>
+          <h3 class="mt-2 text-base font-semibold">考前检索</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-600">输入考点关键词，直接跳到对应那几页，剩下的时间用来背。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 演示 -->
+  <section id="demo" class="border-b border-slate-100 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">演示示意</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">看一眼检索结果长什么样</h2>
+        </div>
+        <p class="text-sm text-slate-500">示例课程：宏观经济学 · 第 4 章</p>
+      </div>
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70">
+        <div class="border-b border-slate-200 bg-white px-5 py-4">
+          <div class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="text-sm text-slate-700">边际效用</span>
+            <span class="ml-auto text-xs text-slate-400">12 条结果 · 0.28 秒</span>
+          </div>
+        </div>
+        <div class="grid gap-0 md:grid-cols-5">
+          <ul class="divide-y divide-slate-200 md:col-span-2 md:border-r md:border-slate-200">
+            <li class="bg-white/70 px-5 py-4">
+              <p class="text-sm font-semibold text-slate-900">第 4 章 消费者行为.pptx</p>
+              <p class="mt-1 text-xs text-slate-500">PPT · 6 处命中 · 上传于 11-03</p>
+            </li>
+            <li class="px-5 py-4">
+              <p class="text-sm font-semibold text-slate-900">课堂笔记 2026-11-12.jpg</p>
+              <p class="mt-1 text-xs text-slate-500">图片 · 2 处命中 · 上传于 11-12</p>
+            </li>
+            <li class="px-5 py-4">
+              <p class="text-sm font-semibold text-slate-900">错题本 · 第 3 次月考</p>
+              <p class="mt-1 text-xs text-slate-500">错题 · 1 处命中 · 标记重做</p>
+            </li>
+          </ul>
+          <div class="bg-white px-5 py-5 md:col-span-3">
+            <p class="text-xs font-semibold text-blue-600">第 4 章 消费者行为.pptx · 第 18 页</p>
+            <p class="mt-3 text-sm leading-8 text-slate-700">
+              当消费者连续消费同一种商品时，每增加一单位带来的满足程度会逐渐下降，这一现象称为<span class="rounded bg-blue-100 px-1 font-semibold text-blue-800">边际效用</span>递减规律。图形上表现为总效用曲线斜率递减、边际效用曲线向下倾斜。
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] text-slate-600">考点：定义</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] text-slate-600">考点：图形推导</span>
+              <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] text-slate-600">标注：老师强调</span>
             </div>
-            <div class="mt-3 space-y-2">
-              <div class="rounded-lg border border-slate-100 bg-white p-2.5">
-                <div class="h-2 w-24 rounded bg-blue-200"></div>
-                <div class="mt-2 h-2 w-full rounded bg-slate-100"></div>
-              </div>
-              <div class="rounded-lg border border-slate-100 bg-white p-2.5">
-                <div class="h-2 w-20 rounded bg-slate-200"></div>
-                <div class="mt-2 h-2 w-5/6 rounded bg-slate-100"></div>
-              </div>
-              <div class="rounded-lg border border-slate-100 bg-white p-2.5">
-                <div class="h-2 w-28 rounded bg-slate-200"></div>
-                <div class="mt-2 h-2 w-4/6 rounded bg-slate-100"></div>
-              </div>
-            </div>
+            <p class="mt-5 text-[11px] text-slate-400">以上为演示示意，用于说明检索结果的呈现方式，非真实产品截图</p>
           </div>
         </div>
       </div>
-      <p class="mt-3 text-center text-[11px] text-slate-400">产品界面示意，非真实数据</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== 区块 3：Benefits 核心优势 ===== -->
-<section id="benefits" class="py-16 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">使用之后</p>
-      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">从找资料半小时，到三秒打开那一份</h2>
-    </div>
-
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
-      <div class="rounded-2xl border border-slate-200 p-7">
-        <p class="text-4xl font-bold tracking-tight text-blue-600">3 秒</p>
-        <h3 class="mt-3 text-base font-semibold">定位任意一份资料</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">
-          从翻遍聊天记录和网盘目录，到输入关键词直接命中正文段落，跳转到原文。
-        </p>
-      </div>
-      <div class="rounded-2xl border border-slate-200 p-7">
-        <p class="text-4xl font-bold tracking-tight text-blue-600">0 次</p>
-        <h3 class="mt-3 text-base font-semibold">同一个问题被问两遍</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">
-          新人先自己搜，搜不到再问人；老同事从重复答疑里脱身，把时间还给正事。
-        </p>
-      </div>
-      <div class="rounded-2xl border border-slate-200 p-7">
-        <p class="text-4xl font-bold tracking-tight text-blue-600">1 处</p>
-        <h3 class="mt-3 text-base font-semibold">团队资料只有一个入口</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">
-          不再出现群文件、个人网盘、本地桌面各存一版，改完不知道哪份是最新的。
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 区块 4：Features 功能介绍 ===== -->
-<section id="features" class="border-y border-slate-200 bg-slate-50 py-16 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">具体能力</p>
-      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">一个知识库，覆盖找、用、管三件事</h2>
-      <p class="mt-3 text-sm leading-relaxed text-slate-600">只保留真正每天会用到的六项能力，不堆功能清单。</p>
-    </div>
-
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path>
-          </svg>
-        </span>
-        <h3 class="mt-4 text-base font-semibold">全文检索</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">搜索命中正文而不只是文件名。合同里的一个条款、会议纪要里的一句结论，都能被搜到。</p>
-        <p class="mt-3 text-xs text-slate-400">适用：临时要找一个已经忘记姓名的文件</p>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path><path d="M12 8v4l3 2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-4 text-base font-semibold">版本历史</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">每次修改自动留档，可以查看谁在什么时候改了什么，也能一键回到上一版。</p>
-        <p class="mt-3 text-xs text-slate-400">适用：多人协作修改同一份方案</p>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="10" width="16" height="10" rx="2"></rect>
-            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
-          </svg>
-        </span>
-        <h3 class="mt-4 text-base font-semibold">权限分级</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">按部门、按文档设置可见范围，财务与人事资料只对指定成员开放，不用另建一个空间。</p>
-        <p class="mt-3 text-xs text-slate-400">适用：敏感资料与公开资料放在同一处</p>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12"></path><path d="M7.5 10.5L12 15l4.5-4.5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-4 text-base font-semibold">多格式导入</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">Word、PDF、Markdown、图片直接拖进来，自动解析文字并建立索引，不用先整理目录。</p>
-        <p class="mt-3 text-xs text-slate-400">适用：历史资料一次性搬迁</p>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"></path>
-            <path d="M9 11h6M9 15h4"></path>
-          </svg>
-        </span>
-        <h3 class="mt-4 text-base font-semibold">问答式检索</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">直接问一句话，回答下面附上出处链接，点开就能核对原文，不给出没有来源的结论。</p>
-        <p class="mt-3 text-xs text-slate-400">适用：新人第一次接触的业务问题</p>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 bg-white p-6">
-        <span class="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-blue-600">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"></path>
-            <path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"></path>
-            <path d="M10 9l-2 3 2 3M14 9l2 3-2 3"></path>
-          </svg>
-        </span>
-        <h3 class="mt-4 text-base font-semibold">开放接口</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">提供 REST 接口与 Webhook，可以把知识库接进现有的工单、客服或内部系统。</p>
-        <p class="mt-3 text-xs text-slate-400">适用：已有系统不想再开一个新标签页</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 区块 5：How It Works 使用流程 ===== -->
-<section id="how" class="py-16 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">上手流程</p>
-      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">四步，一个下午就能用起来</h2>
-    </div>
-
-    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="relative">
-        <span class="text-sm font-semibold text-blue-600">01</span>
-        <h3 class="mt-2 text-base font-semibold">连接资料</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">把现有文档拖进来，或授权读取团队已有的网盘目录。</p>
-      </div>
-      <div class="relative">
-        <span class="text-sm font-semibold text-blue-600">02</span>
-        <h3 class="mt-2 text-base font-semibold">自动索引</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">系统解析正文、表格与标题层级，生成可检索的索引。</p>
-      </div>
-      <div class="relative">
-        <span class="text-sm font-semibold text-blue-600">03</span>
-        <h3 class="mt-2 text-base font-semibold">搜索即得</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">输入关键词或一句话提问，结果直接定位到原文段落。</p>
-      </div>
-      <div class="relative">
-        <span class="text-sm font-semibold text-blue-600">04</span>
-        <h3 class="mt-2 text-base font-semibold">团队共享</h3>
-        <p class="mt-2 text-sm leading-relaxed text-slate-600">按角色分配查看与编辑权限，新人入职当天就有入口。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 区块 6：Product Demo 产品演示 ===== -->
-<section id="demo" class="border-y border-slate-200 bg-slate-50 py-16 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div class="max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">产品演示</p>
-        <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">看一遍完整的搜索流程</h2>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">只演示一条主线：把一份新文档放进来，到同事搜到它，中间不超过一分钟。</p>
-      </div>
-      <span class="text-xs text-slate-400">建议时长 30 到 60 秒</span>
-    </div>
-
-    <div class="mt-10 overflow-hidden rounded-2xl border border-dashed border-slate-300 bg-gradient-to-br from-blue-100 via-slate-100 to-slate-50">
-      <div class="flex aspect-video flex-col items-center justify-center gap-4 px-6 text-center">
-        <span class="grid h-14 w-14 place-items-center rounded-full bg-white text-blue-600 shadow-sm">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle><path d="M10 9l5 3-5 3z"></path>
-          </svg>
-        </span>
-        <p class="text-sm font-medium text-slate-700">演示视频占位区</p>
-        <p class="max-w-md text-xs leading-relaxed text-slate-500">上线前替换为真实屏幕录制，或改为三张关键界面截图加一句说明；不要留空白占位框。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 区块 7：Testimonials 用户证言 ===== -->
-<section id="testimonials" class="py-16 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">用户反馈</p>
-      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">真实用户怎么说</h2>
-      <p class="mt-3 text-sm leading-relaxed text-slate-600">
-        本区块为教学占位：没有可核实的真实评价，就不要编造姓名、头像和五星评分。上线前请替换为经本人同意的评价原文。
+  <!-- 06 评价（占位） -->
+  <section class="border-b border-slate-100 bg-slate-50">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <p class="eyebrow">使用反馈</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">同学怎么说</h2>
+      <p class="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
+        本页为教学演示作品，暂无真实用户授权可公开的评价内容。以下三个位置留给正式上线后替换，不虚构姓名、学校与专业。
       </p>
+      <div class="mt-8 grid gap-5 sm:grid-cols-3">
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-6">
+          <p class="text-sm leading-7 text-slate-400">此处放置真实用户评价原文，保留原话，不改写。</p>
+          <p class="mt-6 text-sm font-semibold text-slate-400">姓名 / 学校 / 专业</p>
+          <p class="text-xs text-slate-400">待补充</p>
+        </div>
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-6">
+          <p class="text-sm leading-7 text-slate-400">此处放置真实用户评价原文，保留原话，不改写。</p>
+          <p class="mt-6 text-sm font-semibold text-slate-400">姓名 / 学校 / 专业</p>
+          <p class="text-xs text-slate-400">待补充</p>
+        </div>
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-6">
+          <p class="text-sm leading-7 text-slate-400">此处放置真实用户评价原文，保留原话，不改写。</p>
+          <p class="mt-6 text-sm font-semibold text-slate-400">姓名 / 学校 / 专业</p>
+          <p class="text-xs text-slate-400">待补充</p>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
-      <div class="rounded-2xl border border-dashed border-slate-300 p-6">
-        <p class="text-sm leading-relaxed text-slate-400">此处替换为真实评价原文，一到三行，写清具体场景。</p>
-        <div class="mt-6 flex items-center gap-3">
-          <span class="h-9 w-9 rounded-full bg-slate-200"></span>
-          <div>
-            <p class="text-sm font-medium text-slate-500">姓名占位</p>
-            <p class="text-xs text-slate-400">职位 / 公司</p>
+  <!-- 07 转化区 -->
+  <section class="bg-slate-900">
+    <div class="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6">
+      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">把这一学期的资料，收进一个能搜的地方</h2>
+      <p class="mx-auto mt-4 max-w-xl text-base leading-8 text-slate-300">免费版 1GB，够放两到三门课；资料归你所有，随时可以整包导出。</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#pricing" class="btn-primary">免费开始整理</a>
+        <a href="#faq" class="inline-flex items-center justify-center rounded-xl border border-slate-600 px-5 py-3 text-sm font-semibold text-slate-200 hover:bg-slate-800">先看常见问题</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 价格 -->
+  <section id="pricing" class="border-b border-slate-100 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <p class="eyebrow">价格</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">按学期算，不按年卡</h2>
+      <p class="mt-3 max-w-2xl text-base leading-7 text-slate-600">学生用不上全年，所以只卖一个学期用得完的套餐。以下为示例定价，用于说明价格结构。</p>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="text-base font-semibold">免费版</h3>
+          <p class="mt-1 text-sm text-slate-500">一学期一两门课，够用</p>
+          <p class="mt-6 text-4xl font-bold">¥0</p>
+          <p class="mt-1 text-sm text-slate-500">长期可用</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-600">
+            <li class="flex gap-2"><span class="text-blue-600">·</span>1GB 存储空间</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>单设备登录</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>全文检索不限次</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>每月 50 次拍照转文字</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>资料随时整包导出</li>
+          </ul>
+          <a href="#contact" class="btn-ghost mt-7 w-full text-sm">免费开始</a>
+        </div>
+
+        <div class="relative rounded-2xl border-2 border-blue-600 p-7 shadow-lg shadow-blue-100">
+          <span class="absolute -top-3 left-7 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">多数人的选择</span>
+          <h3 class="text-base font-semibold">月卡</h3>
+          <p class="mt-1 text-sm text-slate-500">期末月临时开，用完停</p>
+          <p class="mt-6 text-4xl font-bold">¥9.9<span class="text-base font-medium text-slate-500"> / 月</span></p>
+          <p class="mt-1 text-sm text-slate-500">随时可停，不自动续费</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-600">
+            <li class="flex gap-2"><span class="text-blue-600">·</span>10GB 存储空间</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>手机与电脑同时登录</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>拍照转文字不限次</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>错题本与考点标签</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>班级共享（只读）</li>
+          </ul>
+          <a href="#contact" class="btn-primary mt-7 w-full text-sm">开一个月</a>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-7">
+          <h3 class="text-base font-semibold">学期卡</h3>
+          <p class="mt-1 text-sm text-slate-500">四六级、考研、期末一起扛</p>
+          <p class="mt-6 text-4xl font-bold">¥29<span class="text-base font-medium text-slate-500"> / 学期</span></p>
+          <p class="mt-1 text-sm text-slate-500">按 5 个月计费，比月卡省 20 元</p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-600">
+            <li class="flex gap-2"><span class="text-blue-600">·</span>20GB 存储空间</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>不限设备数量</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>导出 PDF 版复习清单</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>班级共享（可协作）</li>
+            <li class="flex gap-2"><span class="text-blue-600">·</span>问题优先答复</li>
+          </ul>
+          <a href="#contact" class="btn-ghost mt-7 w-full text-sm">买学期卡</a>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-xl bg-slate-50 px-6 py-4 text-sm text-slate-600">
+        <span>资料归你所有，可随时导出原始文件</span>
+        <span class="hidden h-4 w-px bg-slate-300 sm:inline-block"></span>
+        <span>上传内容不会用于训练模型</span>
+        <span class="hidden h-4 w-px bg-slate-300 sm:inline-block"></span>
+        <span>全程 HTTPS 传输</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 FAQ -->
+  <section id="faq" class="border-b border-slate-100 bg-slate-50">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:py-20">
+      <p class="eyebrow">常见问题</p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">考前最常被问到的六件事</h2>
+
+      <div class="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+        <details class="group px-5 py-4" open>
+          <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+            老师发的课件能直接传吗？
+            <svg class="chev h-4 w-4 shrink-0 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-7 text-slate-600">可以存给自己复习用，但请注意课程资料通常有使用范围限制，不要公开传播或二次分发。上传前请确认你有权使用这份材料。</p>
+        </details>
+        <details class="group px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+            手写笔记拍照，能搜到吗？
+            <svg class="chev h-4 w-4 shrink-0 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-7 text-slate-600">印刷体和打印稿识别率高；手写体取决于字迹和拍照清晰度，光线均匀、字迹工整时效果最好。识别结果会随原文一起保存，方便对照。</p>
+        </details>
+        <details class="group px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+            免费版够用吗？
+            <svg class="chev h-4 w-4 shrink-0 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-7 text-slate-600">一门课一学期的课件加笔记大约 200 到 400MB，1GB 差不多能放两到三门。超过之后可以选择导出旧课，或者开一个月卡。</p>
+        </details>
+        <details class="group px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+            资料会不会丢？
+            <svg class="chev h-4 w-4 shrink-0 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-7 text-slate-600">原始文件会被保留，检索用的文字索引可以重建。你随时可以把整个资料夹导出成原始文件，不锁定格式。</p>
+        </details>
+        <details class="group px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+            手机和电脑能同时用吗？
+            <svg class="chev h-4 w-4 shrink-0 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-7 text-slate-600">免费版限制单设备登录；月卡起支持手机和电脑同时在线，拍完立刻能在电脑上搜到。</p>
+        </details>
+        <details class="group px-5 py-4">
+          <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+            和网盘有什么不一样？
+            <svg class="chev h-4 w-4 shrink-0 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-7 text-slate-600">网盘按文件存，你得记得文件名；考前栈按内容索引，搜考点能直接定位到 PDF 第几页，这是考前最省时间的一步。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 联系 -->
+  <section id="contact" class="border-b border-slate-100 bg-white">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:py-20">
+      <div>
+        <p class="eyebrow">联系我们</p>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">有问题，先问清楚再决定</h2>
+        <p class="mt-4 text-base leading-8 text-slate-600">不确定资料怎么整理、免费版够不够，都可以先问。工作日当天答复。</p>
+        <dl class="mt-8 space-y-4 text-sm">
+          <div class="flex gap-3">
+            <dt class="w-20 shrink-0 text-slate-500">邮箱</dt>
+            <dd class="font-medium text-slate-900">hello@examstack.example</dd>
           </div>
-        </div>
-      </div>
-      <div class="rounded-2xl border border-dashed border-slate-300 p-6">
-        <p class="text-sm leading-relaxed text-slate-400">此处替换为真实评价原文，一到三行，写清具体场景。</p>
-        <div class="mt-6 flex items-center gap-3">
-          <span class="h-9 w-9 rounded-full bg-slate-200"></span>
-          <div>
-            <p class="text-sm font-medium text-slate-500">姓名占位</p>
-            <p class="text-xs text-slate-400">职位 / 公司</p>
+          <div class="flex gap-3">
+            <dt class="w-20 shrink-0 text-slate-500">答复时间</dt>
+            <dd class="font-medium text-slate-900">工作日 9:00 至 18:00</dd>
           </div>
-        </div>
-      </div>
-      <div class="rounded-2xl border border-dashed border-slate-300 p-6">
-        <p class="text-sm leading-relaxed text-slate-400">此处替换为真实评价原文，一到三行，写清具体场景。</p>
-        <div class="mt-6 flex items-center gap-3">
-          <span class="h-9 w-9 rounded-full bg-slate-200"></span>
-          <div>
-            <p class="text-sm font-medium text-slate-500">姓名占位</p>
-            <p class="text-xs text-slate-400">职位 / 公司</p>
+          <div class="flex gap-3">
+            <dt class="w-20 shrink-0 text-slate-500">平均响应</dt>
+            <dd class="font-medium text-slate-900">工作日 2 小时内</dd>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 区块 8：CTA 行动召唤 ===== -->
-<section id="cta" class="bg-slate-900 py-16 lg:py-24">
-  <div class="mx-auto max-w-3xl px-5 text-center">
-    <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">把散落的资料，收进一个能搜到的地方</h2>
-    <p class="mt-4 text-sm leading-relaxed text-slate-300">14 天试用，5 人以内永久免费，不需要绑定支付方式。</p>
-    <a href="#contact" class="mt-8 inline-flex items-center justify-center rounded-lg bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-500">
-      免费开通团队空间
-    </a>
-  </div>
-</section>
-
-<!-- ===== 区块 9：Pricing 价格方案 ===== -->
-<section id="pricing" class="border-b border-slate-200 bg-slate-50 py-16 lg:py-24">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">价格</p>
-      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">按人数计费，价格写在明面上</h2>
-      <p class="mt-3 text-sm leading-relaxed text-slate-600">三档差异按协同人数与权限能力划分，付费档支持月付或年付，年付按 10 个月计。</p>
-    </div>
-
-    <div class="mt-12 grid gap-6 lg:grid-cols-3">
-      <div class="rounded-2xl border border-slate-200 bg-white p-7">
-        <h3 class="text-base font-semibold">免费版</h3>
-        <p class="mt-1 text-xs text-slate-500">适合刚起步的小团队</p>
-        <p class="mt-6 text-3xl font-bold tracking-tight">¥0<span class="text-sm font-normal text-slate-500"> / 月</span></p>
-        <ul class="mt-6 space-y-3 text-sm text-slate-600">
-          <li class="flex gap-2"><span class="text-blue-600">·</span>最多 5 名成员</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>1 GB 文档存储</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>全文检索与版本历史</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>基础两级权限</li>
-        </ul>
-        <a href="#contact" class="mt-8 block rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition hover:border-slate-400">免费开始</a>
+        </dl>
       </div>
 
-      <div class="relative rounded-2xl border-2 border-blue-600 bg-white p-7 shadow-lg shadow-blue-100">
-        <span class="absolute -top-3 left-7 rounded-full bg-blue-600 px-3 py-1 text-xs font-medium text-white">推荐</span>
-        <h3 class="text-base font-semibold">团队版</h3>
-        <p class="mt-1 text-xs text-slate-500">适合 10 到 100 人团队</p>
-        <p class="mt-6 text-3xl font-bold tracking-tight">¥29<span class="text-sm font-normal text-slate-500"> / 人 / 月</span></p>
-        <ul class="mt-6 space-y-3 text-sm text-slate-600">
-          <li class="flex gap-2"><span class="text-blue-600">·</span>成员数量不限</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>100 GB 文档存储</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>问答式检索与出处追溯</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>按部门设置细粒度权限</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>开放接口与 Webhook</li>
-        </ul>
-        <a href="#contact" class="mt-8 block rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-blue-700">免费试用 14 天</a>
-      </div>
-
-      <div class="rounded-2xl border border-slate-200 bg-white p-7">
-        <h3 class="text-base font-semibold">企业版</h3>
-        <p class="mt-1 text-xs text-slate-500">适合有私有化与审计要求的团队</p>
-        <p class="mt-6 text-3xl font-bold tracking-tight">按需报价</p>
-        <ul class="mt-6 space-y-3 text-sm text-slate-600">
-          <li class="flex gap-2"><span class="text-blue-600">·</span>私有化部署选项</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>单点登录与操作审计</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>专属迁移与培训支持</li>
-          <li class="flex gap-2"><span class="text-blue-600">·</span>服务等级协议可另行约定</li>
-        </ul>
-        <a href="#contact" class="mt-8 block rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-medium text-slate-700 transition hover:border-slate-400">联系销售</a>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+        <form class="space-y-4" onsubmit="event.preventDefault();">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm font-medium text-slate-700">怎么称呼</span>
+              <input type="text" placeholder="例如：小林" class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500">
+            </label>
+            <label class="block">
+              <span class="text-sm font-medium text-slate-700">邮箱</span>
+              <input type="email" placeholder="便于回复" class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500">
+            </label>
+          </div>
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">想解决的问题</span>
+            <textarea rows="4" placeholder="例如：三门专业课的课件不知道怎么归类" class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500"></textarea>
+          </label>
+          <button type="submit" class="btn-primary w-full text-sm">提交问题</button>
+          <p class="text-xs leading-6 text-slate-400">本表单为教学演示，不会真实提交，也不会收集你的个人信息。</p>
+        </form>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== 区块 10：Trust Badges 信任标识 ===== -->
-<section id="trust" class="py-10">
-  <div class="mx-auto max-w-6xl px-5">
-    <div class="flex flex-col gap-4 rounded-2xl border border-dashed border-slate-300 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-xs leading-relaxed text-slate-500">
-        信任标识占位：只写团队真实拥有的资质与认证。没有支付牌照不放支付图标，没有认证不放认证徽章。
-      </p>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
-        <span>数据存储地：待填写</span>
-        <span>安全认证：待填写</span>
-        <span>备案号：待填写</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 区块 11：FAQ 常见问题 ===== -->
-<section id="faq" class="border-t border-slate-200 bg-slate-50 py-16 lg:py-24">
-  <div class="mx-auto max-w-3xl px-5">
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">常见问题</p>
-      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">付款前最常被问到的六件事</h2>
-    </div>
-
-    <div class="mt-10 divide-y divide-slate-200 border-y border-slate-200">
-      <details class="group py-4">
-        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
-          试用需要绑定信用卡吗？
-          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">不需要。14 天试用期结束会自动降级到免费版，不会自动扣款，也不会要求补填支付方式。</p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
-          数据存放在哪里，能不能导出？
-          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">文档与索引存放在团队所选区域的数据中心，管理员可随时导出原始文件与结构化索引，导出不额外收费。</p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
-          能开增值税发票吗？
-          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">可以。付款后在后台填写抬头与税号即可申请，电子发票通常在三个工作日内开出。</p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
-          删除文档后还能恢复吗？
-          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">删除后会进入回收站保留 30 天，期间管理员可以恢复；超过 30 天将连同索引一并清除，无法找回。</p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
-          支持几个人同时使用，超出免费版怎么办？
-          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">免费版最多 5 名成员。超出后可以只升级到团队版，按实际人数计费，历史文档与权限设置会原样保留。</p>
-      </details>
-
-      <details class="group py-4">
-        <summary class="flex items-center justify-between gap-4 text-sm font-medium text-slate-800">
-          可以把知识库接进我们自己的系统吗？
-          <span class="faq-plus text-slate-400 transition-transform duration-200">+</span>
-        </summary>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600">团队版起提供 REST 接口与 Webhook，可以按文档、按权限范围读取检索结果，具体字段见开发者文档。</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 区块 12：Contact 联系我们 ===== -->
-<section id="contact" class="border-t border-slate-200 py-16 lg:py-24">
-  <div class="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2">
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-widest text-blue-600">联系我们</p>
-      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">先聊清楚，再决定要不要用</h2>
-      <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-600">
-        不确定现有资料能否顺利迁移，或者想先看看同类团队怎么用？留下问题，我们按顺序回复。
-      </p>
-
-      <dl class="mt-8 space-y-4 text-sm">
-        <div class="flex gap-3">
-          <dt class="w-20 shrink-0 text-slate-500">邮箱</dt>
-          <dd class="text-slate-800">hello@docstack.example</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="w-20 shrink-0 text-slate-500">在线时间</dt>
-          <dd class="text-slate-800">工作日 9:00 到 18:00</dd>
-        </div>
-        <div class="flex gap-3">
-          <dt class="w-20 shrink-0 text-slate-500">响应承诺</dt>
-          <dd class="text-slate-800">工作日 2 小时内回复</dd>
-        </div>
-      </dl>
-    </div>
-
-    <form class="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8" action="#" method="post">
-      <div class="grid gap-4 sm:grid-cols-2">
-        <label class="block">
-          <span class="text-xs font-medium text-slate-600">称呼</span>
-          <input type="text" name="name" placeholder="怎么称呼你"
-            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
-        </label>
-        <label class="block">
-          <span class="text-xs font-medium text-slate-600">邮箱</span>
-          <input type="email" name="email" placeholder="用于接收回复"
-            class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
-        </label>
-      </div>
-      <label class="mt-4 block">
-        <span class="text-xs font-medium text-slate-600">公司名（选填）</span>
-        <input type="text" name="company" placeholder="团队或公司名称"
-          class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
-      </label>
-      <label class="mt-4 block">
-        <span class="text-xs font-medium text-slate-600">想咨询的问题</span>
-        <textarea name="message" rows="4" placeholder="例如：现有 3000 份历史文档，能批量迁移吗"
-          class="mt-1.5 w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"></textarea>
-      </label>
-      <button type="submit"
-        class="mt-5 w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
-        提交问题
-      </button>
-      <p class="mt-3 text-center text-[11px] text-slate-400">提交后页面会给出结果提示；本表单为教学示例，未接入后端。</p>
-    </form>
-  </div>
-</section>
+  </section>
 
 </main>
 
-<!-- ===== 区块 13：Footer 页脚 ===== -->
-<footer class="border-t border-slate-200 bg-slate-900 text-slate-300">
-  <div class="mx-auto max-w-6xl px-5 py-14">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-      <div class="lg:col-span-2">
+<footer class="bg-slate-900 text-slate-300">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
         <div class="flex items-center gap-2.5">
-          <span class="grid h-8 w-8 place-items-center rounded-lg bg-blue-600 text-white">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path>
-              <path d="M8 7h7M8 11h5"></path>
-            </svg>
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 12h9M4 18h6"/><path d="M17 6l3 3-3 3"/></svg>
           </span>
-          <span class="text-sm font-semibold text-white">知栈 DocStack</span>
+          <span class="text-base font-bold text-white">考前栈 ExamStack</span>
         </div>
-        <p class="mt-4 max-w-xs text-xs leading-relaxed text-slate-400">
-          面向成长型团队的文档知识库，把散落的资料收进一个能搜到、可追溯的地方。
-        </p>
+        <p class="mt-4 max-w-xs text-sm leading-7 text-slate-400">面向大学生的复习资料库，把课件、笔记和错题收进一个能搜的地方。</p>
       </div>
-
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-500">产品</h3>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="#features" class="transition hover:text-white">功能</a></li>
-          <li><a href="#pricing" class="transition hover:text-white">价格</a></li>
-          <li><a href="#demo" class="transition hover:text-white">产品演示</a></li>
+        <p class="text-sm font-semibold text-white">产品</p>
+        <ul class="mt-4 space-y-3 text-sm text-slate-400">
+          <li><a href="#features" class="hover:text-white">功能</a></li>
+          <li><a href="#pricing" class="hover:text-white">价格</a></li>
+          <li><a href="#demo" class="hover:text-white">演示示意</a></li>
         </ul>
       </div>
-
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-500">资源</h3>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="#how" class="transition hover:text-white">上手流程</a></li>
-          <li><a href="#faq" class="transition hover:text-white">常见问题</a></li>
-          <li><a href="#contact" class="transition hover:text-white">联系我们</a></li>
+        <p class="text-sm font-semibold text-white">资源</p>
+        <ul class="mt-4 space-y-3 text-sm text-slate-400">
+          <li><a href="#workflow" class="hover:text-white">上手流程</a></li>
+          <li><a href="#faq" class="hover:text-white">常见问题</a></li>
+          <li><a href="#contact" class="hover:text-white">联系我们</a></li>
         </ul>
       </div>
-
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-500">法务</h3>
-        <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="privacy.html" class="transition hover:text-white">隐私政策</a></li>
-          <li><a href="terms.html" class="transition hover:text-white">服务条款</a></li>
+        <p class="text-sm font-semibold text-white">法务</p>
+        <ul class="mt-4 space-y-3 text-sm text-slate-400">
+          <li><a href="privacy.html" class="hover:text-white">隐私政策</a></li>
+          <li><a href="terms.html" class="hover:text-white">服务条款</a></li>
         </ul>
       </div>
     </div>
-
-    <div class="mt-12 flex flex-col gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-      <p>© 2026 知栈 DocStack · 本页为教学实训作品</p>
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-6 text-xs text-slate-500">
+      <p>© 2026 考前栈 ExamStack · 本页为教学实训作品</p>
       <p>备案号：待填写</p>
     </div>
   </div>
 </footer>
-
-<script>
-  (function () {
-    var btn = document.getElementById('menuBtn');
-    var menu = document.getElementById('mobileMenu');
-    if (!btn || !menu) return;
-    btn.addEventListener('click', function () {
-      var open = menu.classList.toggle('hidden') === false;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    menu.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        menu.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-      });
-    });
-  })();
-</script>
 
 </body>
 </html>
