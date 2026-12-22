@@ -170,8 +170,8 @@
     main{padding:12px}
     .row2{grid-template-columns:1fr}
     .item{padding:12px}
-    .item .ops{flex-direction:column}
-    .stats{overflow-x:auto;flex-wrap:nowrap}
+    .item .ops{flex-direction:column; width:66px} .item .ops .btn{width:100%; padding-left:0; padding-right:0}
+    .stats{overflow-x:auto;flex-wrap:nowrap; scrollbar-width:none} .stats::-webkit-scrollbar{display:none}
   }
 </style>
 </head>
@@ -504,7 +504,7 @@
       '</div>' +
       '<div class="ops">' +
         '<button class="btn sm" data-open="' + it.id + '">打开</button>' +
-        '<button class="btn sm danger" data-del="' + it.id + '">删</button>' +
+        '<button class="btn sm danger" data-del="' + it.id + '">删除</button>' +
       '</div>' +
     '</article>';
   }
